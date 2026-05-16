@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodingLab</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:#f0f4ff;
+      overflow-x:hidden;
+    }
+
+    .navbar{
+      background:rgba(0,0,0,0.95);
+      padding:1rem 5%;
+      display:flex;
+      align-items:center;
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      color:white;
+    }
+
+    .nav-left{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .hamburger{
+      font-size:1.9rem;
+      cursor:pointer;
+      padding:5px 10px;
+      border-radius:6px;
+      transition:0.3s;
+    }
+
+    .hamburger:hover{
+      background:rgba(255,255,255,0.15);
+    }
+
+    .logo{
+      font-size:1.8rem;
+      font-weight:bold;
+    }
+
+    .nav-links{
+      margin-left:auto;
+      display:flex;
+      gap:2rem;
+    }
+
+    .nav-links a{
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:#22d3ee;
+    }
+
+
+    .sidebar{
+      width:270px;
+      background:#0f172a;
+      color:white;
+      padding:1.5rem;
+      height:100vh;
+      position:fixed;
+      top:0;
+      left:0;
+      transform:translateX(-100%);
+      transition:transform 0.4s ease;
+      z-index:1100;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .sidebar.active{
+      transform:translateX(0);
+    }
+
+    .sidebar-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+    }
+
+    .sidebar-menu-icon{
+      font-size:1.5rem;
+      background:#1e293b;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .sidebar-menu-icon:hover{
+      background:#334155;
+    }
+
+    .close-btn{
+      font-size:1.3rem;
+      cursor:pointer;
+      background:#1e293b;
+      padding:8px 12px;
+      border-radius:8px;
+      transition:0.3s;
+    }
+
+    .close-btn:hover{
+      background:#334155;
+    }
+
+    .sidebar-links{
+      display:flex;
+      flex-direction:column;
+      margin-top:10px;
+    }
+
+    .nav-link{
+      display:block;
+      padding:14px 16px;
+      color:#cbd5e1;
+      text-decoration:none;
+      border-radius:8px;
+      margin-bottom:8px;
+      transition:0.3s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active{
+      background:#1e293b;
+      color:white;
+    }
+
+    .user-profile{
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px;
+      background:#1e293b;
+      border-radius:12px;
+    }
+
+    .user-profile img{
+      width:55px;
+      height:55px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.75),
+      rgba(0,0,0,0.8)),
+      url('https://source.unsplash.com/random/1920x1080/?technology,coding')
+      center/cover;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      margin-bottom:10px;
+    }
+
+    .hero-content p{
+      font-size:2rem;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:12px 30px;
+      margin:0 10px;
+      border-radius:50px;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .primary{
+      background:#22d3ee;
+      border:none;
+      color:black;
+    }
+
+    .primary:hover{
+      transform:scale(1.05);
+    }
+
+    .secondary{
+      background:transparent;
+      border:2px solid white;
+      color:white;
+    }
+
+    .secondary:hover{
+      background:white;
+      color:black;
+    }
+
+  </style>
+</head>
+
+<body>
+
+
+  <nav class="navbar">
+
+    <div class="nav-left">
+
+      <div class="hamburger" id="hamburger">
+        ☰
+      </div>
+
+      <div class="logo">
+        CodingLab
+      </div>
+
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+      <a href="#">Feedback</a>
+    </div>
+
+  </nav>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+      <div class="close-btn" id="closeBtn">
+        ✖
+      </div>
+
+    </div>
+
+    <nav class="sidebar-links">
+
+      <a href="#" class="nav-link active">
+        🏠 Dashboard
+      </a>
+
+      <a href="#" class="nav-link">
+        📚 Courses
+      </a>
+
+      <a href="#" class="nav-link">
+        🛠 Projects
+      </a>
+
+      <a href="#" class="nav-link">
+        📊 Analytics
+      </a>
+
+      <a href="#" class="nav-link">
+        👥 Community
+      </a>
+
+      <a href="#" class="nav-link">
+        ⚙️ Settings
+      </a>
+
+    </nav>
+
+    <div class="user-profile">
+
+      <img src="photo.jpg" alt="Profile">
+
+      <div>
+        <p><strong>Mforten Noel</strong></p>
+        <p style="font-size:0.9rem; opacity:0.8;">
+          Student
+        </p>
+      </div>
+
+    </div>
+
+  </aside>
+
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Create Amazing Website</h1>
+
+      <p>Pure HTML, CSS & JavaScript</p>
+
+      <div>
+
+        <button class="btn primary">
+          Learn More
+        </button>
+
+        <button class="btn secondary">
+          Subscribe
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const hamburger =
+    document.getElementById('hamburger');
+
+    const sidebar =
+    document.getElementById('sidebar');
+
+    const closeBtn =
+    document.getElementById('closeBtn');
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+    });
+
+  </script>
+
+</body>
+</html>
